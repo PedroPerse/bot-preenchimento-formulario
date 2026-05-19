@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEFAZ — Cadastro de Contribuinte</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f4f4; color: #333; }
+
+    header {
+      background: #1351b4;
+      color: white;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header .brasao { font-size: 36px; }
+    header .titulo h1 { font-size: 18px; font-weight: 700; }
+    header .titulo p  { font-size: 12px; opacity: .85; }
+
+    .faixa-verde { background: #168821; height: 6px; }
+
+    main {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.12);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .card-header {
+      background: #1351b4;
+      color: white;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+    .card-body { padding: 20px; }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; flex: 1; min-width: 180px; }
+    .form-group.small { flex: 0 0 120px; }
+    .form-group.medium { flex: 0 0 220px; }
+
+    label { font-size: 12px; font-weight: 600; color: #555; margin-bottom: 4px; }
+    label .obrigatorio { color: #cc0000; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: border-color .2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #1351b4;
+      box-shadow: 0 0 0 2px rgba(19,81,180,.15);
+    }
+
+    .acoes {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      padding: 16px 20px;
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.12);
+    }
+    button {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover { opacity: .88; }
+    #btn-enviar { background: #168821; color: white; }
+    #btn-limpar { background: #e0e0e0; color: #333; }
+    #btn-novo   { background: #1351b4; color: white; display: none; }
+
+    #mensagem-confirmacao {
+      display: none;
+      background: #dff5e1;
+      border: 1px solid #168821;
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      color: #155724;
+    }
+    #mensagem-confirmacao h2 { font-size: 16px; margin-bottom: 6px; }
+    #mensagem-confirmacao p  { font-size: 13px; }
+    #protocolo { font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brasao">🏛️</div>
+  <div class="titulo">
+    <h1>SEFAZ — Secretaria da Fazenda</h1>
+    <p>Cadastro de Contribuinte — Pessoa Jurídica</p>
+  </div>
+</header>
+<div class="faixa-verde"></div>
+
+<main>
+
+  <div id="mensagem-confirmacao">
+    <h2>✅ Cadastro enviado com sucesso!</h2>
+    <p>Protocolo: <span id="protocolo"></span></p>
+    <p>Seu cadastro foi recebido e será analisado em até 5 dias úteis.</p>
+  </div>
+
+  <form id="form-cadastro" novalidate>
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="card">
+      <div class="card-header">1. Identificação</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group medium">
+            <label for="cnpj">CNPJ <span class="obrigatorio">*</span></label>
+            <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18" />
+          </div>
+          <div class="form-group">
+            <label for="razao_social">Razão Social <span class="obrigatorio">*</span></label>
+            <input type="text" id="razao_social" name="razao_social" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome_fantasia">Nome Fantasia</label>
+            <input type="text" id="nome_fantasia" name="nome_fantasia" />
+          </div>
+          <div class="form-group medium">
+            <label for="ie">Inscrição Estadual (IE)</label>
+            <input type="text" id="ie" name="ie" placeholder="000.000.000.000" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENDEREÇO -->
+    <div class="card">
+      <div class="card-header">2. Endereço</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group small">
+            <label for="cep">CEP <span class="obrigatorio">*</span></label>
+            <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" />
+          </div>
+          <div class="form-group">
+            <label for="logradouro">Logradouro <span class="obrigatorio">*</span></label>
+            <input type="text" id="logradouro" name="logradouro" />
+          </div>
+          <div class="form-group small">
+            <label for="numero">Número <span class="obrigatorio">*</span></label>
+            <input type="text" id="numero" name="numero" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group medium">
+            <label for="complemento">Complemento</label>
+            <input type="text" id="complemento" name="complemento" />
+          </div>
+          <div class="form-group medium">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" name="bairro" />
+          </div>
+          <div class="form-group">
+            <label for="municipio">Município <span class="obrigatorio">*</span></label>
+            <input type="text" id="municipio" name="municipio" />
+          </div>
+          <div class="form-group small">
+            <label for="uf">UF <span class="obrigatorio">*</span></label>
+            <select id="uf" name="uf">
+              <option value="">--</option>
+              <option>AC</option><option>AL</option><option>AM</option><option>AP</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MG</option><option>MS</option>
+              <option>MT</option><option>PA</option><option>PB</option><option>PE</option>
+              <option>PI</option><option>PR</option><option>RJ</option><option>RN</option>
+              <option>RO</option><option>RR</option><option>RS</option><option>SC</option>
+              <option>SE</option><option>SP</option><option>TO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTATO -->
+    <div class="card">
+      <div class="card-header">3. Contato</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group medium">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail <span class="obrigatorio">*</span></label>
+            <input type="email" id="email" name="email" />
+          </div>
+          <div class="form-group">
+            <label for="responsavel">Nome do Responsável</label>
+            <input type="text" id="responsavel" name="responsavel" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FISCAL -->
+    <div class="card">
+      <div class="card-header">4. Dados Fiscais</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group medium">
+            <label for="regime">Regime Tributário <span class="obrigatorio">*</span></label>
+            <select id="regime" name="regime">
+              <option value="">Selecione...</option>
+              <option value="simples">Simples Nacional</option>
+              <option value="presumido">Lucro Presumido</option>
+              <option value="real">Lucro Real</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cnae">CNAE Principal</label>
+            <input type="text" id="cnae" name="cnae" placeholder="0000-0/00" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div class="acoes">
+      <button type="button" id="btn-limpar">Limpar</button>
+      <button type="submit" id="btn-enviar">Enviar Cadastro</button>
+      <button type="button" id="btn-novo">Novo Cadastro</button>
+    </div>
+
+  </form>
+</main>
+
+<script>
+  function gerarProtocolo() {
+    return "SEF-" + Date.now().toString().slice(-8);
+  }
+
+  document.getElementById("form-cadastro").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("protocolo").textContent = gerarProtocolo();
+    document.getElementById("mensagem-confirmacao").style.display = "block";
+    document.getElementById("btn-enviar").style.display = "none";
+    document.getElementById("btn-novo").style.display = "inline-block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("btn-limpar").addEventListener("click", function() {
+    document.getElementById("form-cadastro").reset();
+  });
+
+  document.getElementById("btn-novo").addEventListener("click", function() {
+    document.getElementById("form-cadastro").reset();
+    document.getElementById("mensagem-confirmacao").style.display = "none";
+    document.getElementById("btn-enviar").style.display = "inline-block";
+    document.getElementById("btn-novo").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>

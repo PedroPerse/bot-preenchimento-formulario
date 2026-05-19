@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+logs/*.txt
+logs/*.log
+
+# Screenshots geradas
+screenshots/
+
+# VS Code
+.vscode/
